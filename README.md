@@ -1,25 +1,30 @@
-# Java_Learning 记录学习Java过程
+# Java_Learning 记录学习 Java 过程
 
-## Java学习 [Day1 2023/10/31](https://www.bilibili.com/video/BV1PY411e7J6?p=14&vd_source=33207922e975d5ad1770261da92cead1)
+> 参考教程：[Bilibili Java 入门教程 (Day1 2023/10/31)](https://www.bilibili.com/video/BV1PY411e7J6?p=14&vd_source=33207922e975d5ad1770261da92cead1)
 
-## 命令行执行Java文件<font face="宋体"><font size=4>
+---
 
-> 1. 编写：将源码写入.java后缀文件
->2. 编译：首先用javac 文件名.java 生成类名.class的字节码文件；
->3. 运行：其次用java 字节码文件（无后缀且注意大小写）,运行出结果
+## Day1 2023/10/31 — 命令行执行 Java 文件
+
+1. **编写**：将源码写入 `.java` 后缀文件。
+2. **编译**：使用 `javac 文件名.java` 生成 `类名.class` 字节码文件。
+3. **运行**：使用 `java 类名`（不带 `.class` 后缀，注意大小写）运行程序。
 
 ```java
-/*  1. class是类，后面接着类名(建议使用驼峰命名,首字母大写)
-    2. main()方法格式固定， 表示程序的入口
-    public static void main(String[] args)
-    3.  java程序严格区分大小写
-    但源文件名强调大小写，字节码文件不区分大小写，所以程序内的类名最好不同
-    4.  System.out.println();输出数据会换行
-        System.out.print();输出数据不会换行
-    5.  执行语句以；结尾
-    6.  有多个class类编译的时候就会生成对应的相同类名的字节码文件
+/*
+ * 1. class 是类，后面接类名（建议使用大驼峰命名，首字母大写）
+ * 2. main() 方法格式固定，表示程序入口：
+ *    public static void main(String[] args)
+ * 3. Java 严格区分大小写。
+ *    注意：在 Windows/macOS 等默认不区分大小写的文件系统上，
+ *    仅大小写不同的 .class 文件会互相覆盖，因此建议程序内类名不要只靠大小写区分。
+ * 4. System.out.println(); 输出并换行
+ *    System.out.print();   输出不换行
+ * 5. 执行语句以英文分号 ; 结尾
+ * 6. 一个源文件中可以声明多个 class，编译时会生成对应类名的多个 .class 文件
+ * 7. 如果 class 前加 public，类名必须与源文件名一致；一个源文件最多只能有一个 public 类
  */
-class HelloWorld {
+public class HelloWorld {
     public static void main(String[] args) {
         System.out.println("hello, world");
     }
@@ -27,502 +32,453 @@ class HelloWorld {
 
 class HelloJava {
     public static void main(String[] args) {
-        System.out.println("hello, world");
-    }
-}
-
-/*
-        1. 如果要在class前面加上public，需要将类名和源文件名一致
-        2. 一个原文件可以声明多个类，但只能有一个类被public声明
- */
-public class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("hello, world");
+        System.out.println("hello, java");
     }
 }
 ```
 
-</font></font>
+---
 
-## Day2 2023/11/08
+## Day2 2023/11/08 — 注释与基础输出
 
-## 1. 注释类型<font face="宋体"><font size=4>
+### 1. 注释类型
 
-> 1. 单行注释：//
->2. 多行注释：/* ... */
->3. 文档注释（Java特有）：/** ..... */，文档注释内容可以被JDK提供的工具 javadoc 所解析，生成一套以网页文件形式体现的该程序的说明文档。
-    </font></font>
+1. 单行注释：`// ...`
+2. 多行注释：`/* ... */`
+3. 文档注释（Java 特有）：`/** ... */`，可被 JDK 提供的 `javadoc` 工具解析，生成网页格式的说明文档。
 
-## 2. 内存泄漏和内存溢出：也会在Java程序中出现
+### 2. 内存泄漏和内存溢出
 
-## 3. 小案例练手<font face="宋体"><font size=4>
+内存泄漏（Memory Leak）和内存溢出（OutOfMemoryError）也会在 Java 程序中出现。
+
+### 3. 小案例练手
 
 ```java
-//1. 个人信息输出
-class PersonInfo {
+// 1. 个人信息输出
+public class PersonInfo {
     public static void main(String[] args) {
-        System.out.println("姓名：");
-        System.out.println();//换行操作
+        System.out.println("姓名：Karen");
+        System.out.println(); // 换行操作
         System.out.println("年龄：23");
-        System.out.println("住址；上海大学");
+        System.out.println("住址：上海大学");
     }
 }
-// 2. 换行符/n, 制表符/t(4个空格)
+// 2. 常用转义字符：\n 换行符，\t 制表符（通常对齐到 4 或 8 个字符宽）
+```
 
-``` 
+---
 
-</font></font>
+## Day3 2023/11/09 — 第二章 变量与运算符
 
-# Day3 2023/11/09 第二章 变量与运算符
+### 1. 关键字
 
-## 1. 关键字<font face="宋体"><font size=4>
+1. 全部都是小写字母。
+2. Java 有 50 个保留关键字（含 `goto`、`const` 两个保留字；新版本中还有 `var`、`record` 等上下文关键字）。
 
-1. 全部都是小写字母
-2. 50个关键字  
-   </font></font>
+### 2. 标识符
 
-## 2. 标识符：<font face="宋体"><font size=4>
+Java 中包名、类名、接口名、变量名、方法名、常量名等命名时使用的字符序列称为标识符。  
+技巧：凡是自己起名字的地方都叫标识符。
 
-&emsp;&emsp;Java中变量、方法、类名、变量名、包名、常量名等要素命名时使用的字符序列，称为标识符；  
-&emsp;&emsp;技巧：凡是自己其名字的都叫标识符
-> 标识符命名规则：
-> + 26个英文字母、0-9、_和$
-> + 数字不能开头
-> + 不能使用关键字和保留字，但可以包含这些关键字和保留字
-> + 标识符不能包含空格
+**命名规则（必须遵守）：**
+- 由 26 个英文字母、数字 `0-9`、下划线 `_` 和 `$` 组成
+- 数字不能开头
+- 不能使用关键字和保留字，但可以包含它们
+- 不能包含空格
 
-> 标识符命名规范:
-> + 包名：多单词时所有字母都小写
-> + 类名、接口名：多单词的时候每个单词的首字母大写
-> + 变量名、方法名：多单词的时候，第一个单词首字母小写，后面的单词首字母大写
-> + 常量名：所有字母都要大写，多单词的时候要有下划线隔开  
-    </font></font>
+**命名规范（推荐遵守）：**
+- **包名**：多单词时所有字母都小写（如 `com.example.demo`）
+- **类名、接口名**：大驼峰，每个单词首字母大写（如 `HelloWorld`）
+- **变量名、方法名**：小驼峰，首个单词小写，后续单词首字母大写（如 `studentName`）
+- **常量名**：所有字母大写，多单词用下划线隔开（如 `MAX_VALUE`）
 
-## 3. 变量<font face="宋体"><font size=4>
+### 3. 变量
 
-+ 变量概念：内存的存储区域，该区域内的数据在同一范围内不断变化
+变量是内存中的存储区域，该区域内的数据在同一类型范围内可以不断变化。
 
-> Java变量声明的格式：数据类型 变量名 = 变量值（三要素）
+> Java 变量声明三要素：`数据类型 变量名 = 变量值;`
 
-+ 3.1 Java中的数据类型分类：
+#### 3.1 数据类型分类
 
-1. 基本数据类型（8种）
+1. **基本数据类型（8 种）**
+   - 整型：`byte`、`short`、`int`、`long`
+   - 浮点型：`float`、`double`
+   - 字符型：`char`
+   - 布尔型：`boolean`
+2. **引用数据类型**
+   - 类（`class`）
+   - 数组（`array`）
+   - 接口（`interface`）
+   - 枚举（`enum`）
+   - 注解（`annotation`）
+   - 记录（`record`）
 
-> + 整型：byte\short\int\long
-> + 浮点型:float\double
-> + 字符型:char
-> + 布尔型:boolean
-
-2. 引用数据类型
-
-> + 类（class）
-> + 数组（array）
-> + 接口（interface）
-> + 枚举（enum）
-> + 注解（annnotation）
-> + 记录（record）
-
-+ 整型：byte（1个字节=8bit）\short（2个字节）\int（4个字节）\long（8个字节）
+**整型：** `byte`（1 字节 = 8 bit）/ `short`（2 字节）/ `int`（4 字节）/ `long`（8 字节）
 
 ```java
-class TestVariable {
+class IntegerDemo {
     public static void main(String[] args) {
         byte b1 = 127;
-        //byte b1 =128;(会超出范围)
-        long l2 = 12345678l; //(声明long类型结尾需要有后缀"L/l")
-        int i3 = 12345; //(大部分情况用)
-        System.out.println();
+        // byte b2 = 128; // 编译错误：超出 byte 范围 (-128 ~ 127)
+        long l1 = 12345678L; // 声明 long 类型字面量建议加后缀 L（大写避免与数字 1 混淆）
+        int i1 = 12345; // 大部分情况默认使用 int
+        System.out.println("b1=" + b1 + ", i1=" + i1 + ", l1=" + l1);
     }
 }
 ```
 
-+ 浮点型：float(4字节)\double(8字节)
+**浮点型：** `float`（4 字节）/ `double`（8 字节）
 
-> float：单精度,声明float类型需要后缀"f/F"  
-> long：双精度，通常采用double，不需要后缀
+- `float`：单精度，声明字面量必须加后缀 `f` 或 `F`
+- `double`：双精度，浮点字面量默认为 `double`，通常不需要后缀
 
 ```java
-class TestVariable {
+class FloatDemo {
     public static void main(String[] args) {
         float pi = 3.14f;
         float r1 = 1.2f;
-        float r2 = 2.5f;
-        int r3 = 6;
-        double s;
-        System.out.println();
+        double r2 = 2.5;
+        double area = pi * r2 * r2;
+        System.out.println("r1=" + r1 + ", area=" + area);
     }
 }
 ```
 
-+ 字符型：char（2个字节）
+**字符型：** `char`（2 字节）
 
-> 表现形式1：使用一对'',内部有且仅有1个字符 （注意是单引号）    
-> 表现形式2：直接使用 'Unicode值'来表示字符型常量：'\uXXXX'。其中，XXXX代表一个十六进制整数      
-> 表现形式3：使用' 转义字符'\' '来将其后的字符转变为特殊字符型常量  
-> 表现形式4：ASCII码
+- 形式 1：单引号 `''`，内部有且仅有 1 个字符
+- 形式 2：Unicode 值 `'\uXXXX'`（4 位十六进制）
+- 形式 3：转义字符，如 `'\n'`、`'\t'`、`'\''`、`\\`
+- 形式 4：直接赋值 ASCII / Unicode 整数值（如 `char c = 97;` 表示 `'a'`）
 
-+ 布尔类型：boolean（true & false）常用在条件语句、循环结构等流程控制语句
-  </font></font>
+**布尔型：** `boolean`（只有 `true` 和 `false`），常用于条件判断和循环控制。
 
-# Day4 2023/11/13
+---
 
-## 3.2 基本数据类型变量间的自动转换 <font face="宋体"><font size=4>
+## Day4 2023/11/13 — 类型转换
 
-&emsp;&emsp;当容量小的变量和容量大的变量做运算，结果自动转换成容量大的数据类型（容量大小指的是表示数据的范围大小）
+### 3.2 自动类型转换（自动提升）
 
-    byte、short、char--->int--->long--->float--->double
+当容量小（表示范围小）的数据类型与容量大的数据类型做运算时，结果自动提升为容量大的数据类型：
 
-+ Tips1：byte、short、char类型之间运算结果类型是int
-+ Tips2：自动提升规则不能从大到小
+```text
+byte、short、char ---> int ---> long ---> float ---> double
+```
+
+- `byte`、`short`、`char` 之间（或自身）做运算时，结果类型一律是 `int`
+- 自动提升不能从大范围到小范围
 
 ```java
-//自动转换的特殊情况1：
-class TestVariable {
+class AutoConvertDemo {
     public static void main(String[] args) {
         byte b1 = 12;
         short s1 = 23;
-        //编译错误
-        //s1= s1 +1; s1+1是int类型不能往short转换
-        //编译错误
-        //short s2 = b1 + s1;
-        //byte b2 = b1 + s1;
-        //编译通过
-        int i1 = b1 + s1;
+        // s1 = s1 + 1;        // 编译错误：s1 + 1 是 int 类型，不能直接赋给 short
+        // short s2 = b1 + s1; // 编译错误
+        // byte b2 = b1 + s1;  // 编译错误
+        int i1 = b1 + s1;      // 编译通过
         System.out.println(i1);
     }
 }
 ```
 
-</font></font>
+### 3.3 强制类型转换
 
-## 3.3 强制类型转换<font face="宋体"><font size=4>
-
-    作用：强制将容量大的数据类型转换成小容量，只需要在转换数据前加上()，括号内是要转换的数据类型；这样做会导致精度损失
+将容量大的数据类型强制转换为小容量，在数据前加上 `(目标类型)`。**注意：可能导致精度损失或数据溢出。**
 
 ```java
-//数据类型强制转换：
-class TestVariable {
+class ForceConvertDemo {
     public static void main(String[] args) {
         double d1 = 12.3;
-        //编译失败：
-        //int i1 = d1;
-        //强制转换，将浮点型转换成整型
-        int i1 = (int) d1;
+        // int i1 = d1;       // 编译错误
+        int i1 = (int) d1;    // 强转截断小数部分，结果为 12
         System.out.println(i1);
     }
 }
 ```
 
-</font></font>
+---
 
-# Day5 2023/11/14
+## Day5 2023/11/14 — String 与进制
 
-## 3.4 string类型的基本使用 <font face="宋体"><font size=4>
+### 3.4 String 类型的基本使用
 
-1. String类型基本理解
+1. **基本理解**
+   - `String` 属于引用数据类型（字符串）
+   - 使用双引号 `""` 赋值（`char` 用单引号 `''`）
+   - `""` 内可以有多个字符，也可以为空
+   - 输出结果不带双引号
+2. **基本数据类型与 String 的运算**
+   - 基本数据类型与 `String` 只能做连接运算，使用 `+`
+   - `+` 从左往右依次计算：遇到 `String` 之前执行数值加法，一旦遇到 `String`，后续 `+` 都执行字符串拼接
+   - `String` 不能用 `(int)` 强制转换为基本数据类型，需使用包装类方法（如 `Integer.parseInt("123")`）
+   - `char` 与数值类型做算术运算时按编码值计算；与 `String` 连接时直接拼接字符本身
 
-> + String属于引用数据类型，字符串
-> + String类型的数据可以使用""来赋值（String是双引号，char是单引号）
-> + ""内部可以有多个字符也可以没有
-> + 输出结果没有""
-
-2. 基本数据类型与String的运算
-
-> + 基本数据类型只能与String类型做连接运算，用+表示
-> + 连接符从左往右运算，若第一个数据类型遇到非字符型则不能运用连接符
-> + String类型是不能利用上面3.3的()转换成基本数据类型,可以使用Integer转换
-> + char类型在和基本数据类型做基本运算时要考虑转换成数值再做运算；和字符串做连接直接用单引号里面的字符
-
-3. 二进制与多进制
+### 3.5 二进制与多进制
 
 ```java
 class BinaryTest {
     public static void main(String[] args) {
-        int i1 = 123;//十进制
-        int i2 = 0b01001;//二进制(0b开头)
-        int i3 = 0x132f;//十六进制(0x开头)
-        int i4 = 01237;//八进制(0开头)
-        System.out.println(i1);//打印的结果都是十进制表示的
+        int i1 = 123;     // 十进制
+        int i2 = 0b01001; // 二进制（0b 开头）
+        int i3 = 0x132f;  // 十六进制（0x 开头）
+        int i4 = 01237;   // 八进制（0 开头）
+        // 直接打印整数默认都以十进制输出
+        System.out.println(i1 + ", " + i2 + ", " + i3 + ", " + i4);
     }
 }
 ```
 
-4. 二进制的原码、反码、补码
+### 3.6 原码、反码、补码
 
-> 1. 计算机数据的存储使用二进制`补码`形式存储，并且`最高位是符号位`
-> 2. 正数的补码与反码、原码一样，称为`三码合一`
-> 3. 负数的补码与反码、原码不一样：
->> - 负数的`原码`：把十进制转为二进制，然后最高位设置为1
->> - 负数的`反码`：在原码的基础上，最高位不变，其余位取反（0变1,1变0）
->> - 负数的`补码`：反码+1  
-     </font></font>
+1. 计算机底层数据使用二进制**补码**形式存储，**最高位是符号位**（`0` 为正，`1` 为负）。
+2. 正数的原码、反码、补码相同，称为**三码合一**。
+3. 负数的原码、反码、补码不同：
+   - **原码**：十进制绝对值转二进制，最高位设为 `1`
+   - **反码**：原码基础上，符号位不变，其余位取反（`0` 变 `1`，`1` 变 `0`）
+   - **补码**：反码 `+ 1`
 
-# Day6 2023/11/15 <font face="宋体"><font size=4>
+---
 
-1.算数运算符   
-Tips:取余后结果的符号和被取余的符号一致
+## Day6 2023/11/15 — 运算符
+
+### 1. 算术运算符
+
+- `+`、`-`、`*`、`/`、`%`（取余结果的符号与被取余数一致）
+- 自增/自减：`a++`、`++a`、`a--`、`--a`
 
 ```java
-class ArithmaticTest {
+class ArithmeticTest {
     public static void main(String[] args) {
         int i1 = 2;
         int i2 = 15;
-        //除法运算
-        int i3 = i2 / i1;
-        System.out.println(i3);
-        //取余运算
-        int i4 = i2 % i1;
-        System.out.println(i4);
-    }
-}
-```
+        System.out.println("15 / 2 = " + (i2 / i1)); // 7
+        System.out.println("15 % 2 = " + (i2 % i1)); // 1
 
-a++\++a\a--\--a
-
-```java
-class ArithmaticTest {
-    public static void main(String[] args) {
-        //a++:先赋值后自增1
+        // a++：先取值参与运算，再自增 1
         int a1 = 2;
         int b1 = a1++;
-        System.out.println("a1 = " + a1 + "b1 = " + b1);
-        //++a：先自增1后赋值
+        System.out.println("a1 = " + a1 + ", b1 = " + b1); // a1=3, b1=2
+
+        // ++a：先自增 1，再取值参与运算
         int a2 = 2;
         int b2 = ++a2;
-        System.out.println("a2 = " + a2 + "b2 = " + b2);
-        //a--:先赋值后自减1
-        int a3 = 3;
-        int b3 = a3--;
-        System.out.println("a3 = " + a3 + "b3 = " + b3);
-        //--a：先自减1再赋值
-        int a4 = 3;
-        int b4 = --a4;
-        System.out.println("a4 = " + a4 + "b4 = " + b4);
-        //练习1：
+        System.out.println("a2 = " + a2 + ", b2 = " + b2); // a2=3, b2=3
+
+        // 练习 1：1 + 3 * 3 = 10
         int i = 1;
         int j = i++ + ++i * i++;
-        System.out.println("j = " + j);//j = 10
-        //练习2：
+        System.out.println("j = " + j);
+
+        // 练习 2：m++ 先把旧值 2 暂存，m 自增为 3，再把旧值 2 赋回 m，最终输出 2
         int m = 2;
         m = m++;
-        System.out.println(m);
+        System.out.println("m = " + m);
     }
 }
 ```
 
-2. 赋值运算符
+### 2. 赋值运算符
 
-- 符号：=
-- 扩展赋值运算符： +=、 -=、*=、 /=、%=
+- 基础赋值：`=`
+- 扩展赋值：`+=`、`-=`、`*=`、`/=`、`%=`（扩展赋值运算符会自动进行类型强转）
 
 ```java
-class SetvalueTest {
+class SetValueTest {
     public static void main(String[] args) {
-        //操作1；单个赋值
         int i1 = 10;
-        int i2 = 10;
-        //操作2：连续赋值
         int a, b;
-        a = b = 10;
-        //
-        int a = 10, b = 20;
-        //+= 操作
-        i2 += 5;
-        System.out.println();
+        a = b = 10;          // 连续赋值
+        int c = 10, d = 20;  // 同时声明并赋值
+        i1 += 5;             // 等价于 i1 = (int)(i1 + 5)
+        System.out.println(i1 + ", " + a + ", " + b + ", " + c + ", " + d);
     }
 }
 ```
 
-3. 比较运算符
+### 3. 比较运算符
 
-- 比较运算符的结果都是boolean型，也就是要么是true，要么是false。
+结果都是 `boolean` 类型（`true` 或 `false`）：
+- `>`、`<`、`>=`、`<=`：仅适用于除 `boolean` 外的基本数据类型
+- `==`、`!=`：适用于基本数据类型和引用数据类型（引用类型比较地址）
 
-> - \>   <   >=  <= ：只适用于基本数据类型（除boolean类型之外）
-> - ==   != ：适用于基本数据类型和引用数据类型
+### 4. 逻辑运算符
 
-4. 逻辑运算符
+操作数和结果均为 `boolean` 类型：
+- `&` 和 `&&`：与（两边都为 `true` 结果才为 `true`）
+- `|` 和 `||`：或（有一边为 `true` 结果就为 `true`）
+- `!`：非（取反）
+- `^`：异或（两边不同为 `true`，相同为 `false`）
 
-- 逻辑运算符，操作的都是boolean类型的变量或常量，而且运算得结果也是boolean类型的值。
+**短路区别（开发中推荐 `&&` 和 `||`）：**
+- `&&`：左边为 `false` 时，右边不再执行；`&` 仍会执行右边。
+- `||`：左边为 `true` 时，右边不再执行；`|` 仍会执行右边。
 
-> - & 和 &&：表示"且"关系，当符号左右两边布尔值都是true时，结果才能为true。否则，为false。
-> - | 和 || ：表示"或"关系，当符号两边布尔值有一边为true时，结果为true。当两边都为false时，结果为false
-> - ! ：表示"非"关系，当变量布尔值为true时，结果为false。当变量布尔值为false时，结果为true。
-> - ^ ：当符号左右两边布尔值不同时，结果为true。当两边布尔值相同时，结果为false。
+### 5. 位运算符
 
-& 和 &&的区别：
-> - 如果左右两边都是true则没区别
-> - 如果左边的条件是false，&还继续执行右边的操作，&&则直接不执行
-> - 开发中推荐使用&&
+直接对整数的二进制补码位进行运算：
 
-| 和 ||的区别：
-> - 如果左边是false，则都执行右边
-> - 如果左边的条件是true，|还继续执行右边的操作，||则直接不执行
-> - 开发中推荐使用||
+| 运算符 | 含义 | 说明 |
+| --- | --- | --- |
+| `&` | 按位与 | 两位均为 `1` 才为 `1` |
+| `\|` | 按位或 | 有一位为 `1` 即为 `1` |
+| `^` | 按位异或 | 两位不同为 `1`，相同为 `0` |
+| `~` | 按位取反 | `0` 变 `1`，`1` 变 `0`（含符号位） |
+| `<<` | 左移 | 各二进制位左移，低位补 `0`（在未溢出时相当于乘 2ⁿ） |
+| `>>` | 带符号右移 | 低位移出，高位补符号位（正补 `0`，负补 `1`） |
+| `>>>` | 无符号右移 | 低位移出，高位一律补 `0` |
 
-5. 位运算符
-6. 条件运算符：(条件表达式)? 表达式1:表达式2
-   ![img.png](img.png)
+### 6. 条件运算符（三元运算符）
 
-> （1） 条件表达式的结果是Boolean类型   
-> （2） 表达式类型是String    
-> （3） 条件表达式是true则运行表达式1， false运行表达式2    
-> （4） 表达式1和2需要是相同类型或兼容类型
-</font></font>
-
-# Day7 2023/11/23
-
-## 顺序结构
-
-## 分支结构<font face="宋体"><font size=4>
-
-    有`if…else`和`switch-case`两种分支语句  
-
-### 1. if-else条件判断结构
-
-**结构1：单分支条件判断：if**
-
-```
-if(条件表达式){
-    执行语句
-}
+```text
+(条件表达式) ? 表达式1 : 表达式2
 ```
 
-**结构2：双分支条件判断：if...else**
+1. 条件表达式的结果必须是 `boolean` 类型。
+2. 条件为 `true` 执行并返回表达式 1，为 `false` 执行并返回表达式 2。
+3. 表达式 1 和表达式 2 必须是相同或兼容的类型（可以是任意类型，不仅限于 `String`）。
 
-```
-if(条件表达式){
-    执行语句1
-}else{
-    执行语句2}
-```
+---
 
-**结构3：多分支条件判断：if...else if...else**
+## Day7 2023/11/23 — 流程控制、Scanner 与随机数
 
-```
-if (条件表达式1){
-    执行语句1
-} else if(条件表达式1){
-    执行语句2
-}
-......
-else if {
-    执行语句n-1
-} else {
-    执行语句n
-}
-```
-注意：
-![img_1.png](img_1.png)
-![img_2.png](img_2.png)  
-> 当条件表达式之间是“`互斥`”关系时（即彼此没有交集），条件判断语句及执行语句间顺序无所谓。    
-> 当条件表达式之间是“`包含`”关系时，即包含范围小的集合在上面，大的范围集合在下面。“`小上大下 / 子上父下`”，否则范围小的条件表达式将不可能被执行。
+### 1. 顺序结构与分支结构
 
+#### `if-else` 条件判断
 
-### 2. if-else嵌套
 ```java
-/*
- * 三组数据排序
- * */
-class NumberMax{
-    public static void main(String[] args) {
-        int num1, num2, num3;
-        num1 = 25;
-        num2 = 15;
-        num3 = 36;
-        if (num1 <= num2){
-            if (num3 <= num1){
-                System.out.println("三个数最小的是"+num3+"三个数最大的是"+num2);
-            }else if(num3 >= num2){
-                System.out.println("三个数最小的是"+num1+"三个数最大的是"+num3);
-            }else{
-                System.out.println("三个数最小的是"+num1+"三个数最大的是"+num2);
-            }
-        }else {
-            if (num3 >= num1){
-                System.out.println("三个数最小的是"+num2+"三个数最大的是"+num3);
-            }else if(num3 <= num2){
-                System.out.println("三个数最小的是"+num3+"三个数最大的是"+num1);
-            }else {
-                System.out.println("三个数最小的是"+num2+"三个数最大的是"+num1);
-            }
-        }
-    }
+// 单分支
+if (条件表达式) {
+    执行语句;
+}
+
+// 双分支
+if (条件表达式) {
+    执行语句1;
+} else {
+    执行语句2;
+}
+
+// 多分支
+if (条件表达式1) {
+    执行语句1;
+} else if (条件表达式2) {
+    执行语句2;
+} else if (条件表达式n) {
+    执行语句n;
+} else {
+    兜底语句;
 }
 ```
-注意：
-- 语句块只有一条执行语句时，一对`{}可以省略`，但建议保留
-- 当if-else结构是“多选一”时，最后的`else是可选的`，根据需要可以省略
 
+> - 条件之间为**互斥**关系时，顺序无所谓。
+> - 条件之间为**包含**关系时，应遵循“**小上大下 / 子上父下**”，否则小范围条件永远不会被执行。
+> - 语句块只有一条语句时 `{}` 可省略，但建议保留。
 
-3. switch-case选择结构
-```
-switch (表达式){
+#### `switch-case` 选择结构
+
+```java
+switch (表达式) {
     case 常量1:
         执行语句1;
-        break;//跳出选择结构，没有break则依次往下运行
+        break; // 跳出 switch；若省略 break，会继续向下“穿透”执行
     case 常量2:
         执行语句2;
         break;
-    case 常量3:
-        执行语句3;
-        break;
-    case 常量4:
-        执行语句5;
-        break;
     default:
-        执行语句6;
+        默认语句;
 }
 ```
-注意：
-1. switch的表达式只能有以下几种类型：byte/short/char/int, 枚举/字符串（String）
-2. case子句中的值必须是常量，不能是变量名或不确定的表达式值或范围
-3. default子句是可选的。同时，位置也是灵活的。当没有匹配的case时，执行default语句
 
-</font></font>
+1. `switch` 表达式支持：`byte`、`short`、`char`、`int`、枚举（`enum`）、`String`。
+2. `case` 后的值必须是常量，不能是变量或范围表达式。
+3. `default` 子句可选，位置灵活；当没有匹配的 `case` 时执行。
 
+### 2. 循环结构
 
-## 循环结构<font face="宋体"><font size=4>
+Java 提供 `for`、`while`、`do-while` 三种循环语句：
 
-    有`for`、`while`、`do-while`三种循环语句
-</font></font>
-
-## Scanner：键盘输入功能的实现 <font face="宋体"><font size=4>  
-- 如何从键盘获取不同类型（基本数据类型、String类型）的变量：使用Scanner类。
-
-- 键盘输入代码的四个步骤：
-    1. 导包：`import java.util.Scanner;`
-    2. 创建Scanner类型的对象：`Scanner scan = new Scanner(System.in);`
-    3. 调用Scanner类的相关方法（`next() / nextXxx()`），来获取指定类型的变量
-    4. 释放资源：`scan.close();
-    
 ```java
-//案例：
+// 1. for 循环（适合已知循环次数）
+for (int i = 1; i <= 5; i++) {
+    System.out.println("for: " + i);
+}
+
+// 2. while 循环（先判断条件，再执行循环体）
+int j = 1;
+while (j <= 5) {
+    System.out.println("while: " + j);
+    j++;
+}
+
+// 3. do-while 循环（至少执行一次循环体，再判断条件）
+int k = 1;
+do {
+    System.out.println("do-while: " + k);
+    k++;
+} while (k <= 5);
+```
+
+- `break`：结束当前所在的循环（或 `switch`）。
+- `continue`：跳过本次循环剩余语句，直接进入下一次循环。
+
+### 3. Scanner：键盘输入
+
+使用步骤：
+1. 导包：`import java.util.Scanner;`
+2. 创建对象：`Scanner scan = new Scanner(System.in);`
+3. 调用方法：`next()` / `nextInt()` / `nextDouble()` / `nextBoolean()` 等
+4. 释放资源：`scan.close();`
+
+```java
 import java.util.Scanner;
-public class SecondPrimary {
+
+public class ScannerDemo {
     public static void main(String[] args) {
-        //创建Scanner实例
         Scanner scan = new Scanner(System.in);
-        //调用Scanner方法
-        int age = scan.nextInt();
-        double weight = scan.nextDouble();
-        boolean issingle = scan.nextBoolean();
+        System.out.print("请输入姓名：");
         String name = scan.next();
-        System.out.println("注册的名字是"+name);
-        //关闭资源
+        System.out.print("请输入年龄：");
+        int age = scan.nextInt();
+        System.out.println("注册的名字是 " + name + "，年龄：" + age);
         scan.close();
     }
 }
 ```
-</font></font>
 
-## 获取指定范围的随机数  <font face="宋体"><font size=4>  
-Java的API:Math.random(随机生成[0.0,1.0)区间内的数)
+### 4. 获取指定范围的随机数
+
+`Math.random()` 生成 `[0.0, 1.0)` 区间内的随机 `double` 值：
+
 ```java
-//随机生成[a,b]区间的随机数
 class RandomTest {
     public static void main(String[] args) {
-        int num1 = (int)(Math.random()*(b-a + 1) + a);
-        System.out.println(num1);
+        int a = 1;
+        int b = 100;
+        // 随机生成 [a, b] 闭区间内的整数
+        int num = (int) (Math.random() * (b - a + 1) + a);
+        System.out.println(num);
     }
 }
+```
+
+---
+
+## 练习代码
+
+配套可运行的 Java 示例代码放在 [`src/`](src/) 目录下：
+
+| 文件 | 对应内容 |
+| --- | --- |
+| [`src/HelloWorld.java`](src/HelloWorld.java) | Day1–Day2：基本程序结构、输出与转义字符 |
+| [`src/VariablesAndTypes.java`](src/VariablesAndTypes.java) | Day3–Day5：基本类型、类型转换、`String` 拼接与进制 |
+| [`src/OperatorsDemo.java`](src/OperatorsDemo.java) | Day6：算术/逻辑/位/条件运算符 |
+| [`src/ControlFlowDemo.java`](src/ControlFlowDemo.java) | Day7：`if-else`、`switch-case`、循环与随机数 |
+| [`src/ScannerDemo.java`](src/ScannerDemo.java) | Day7：`Scanner` 键盘输入示例 |
+
+编译并运行示例（输出到已忽略的 `out/` 目录）：
+
+```bash
+javac -d out src/*.java
+java -cp out HelloWorld
 ```
